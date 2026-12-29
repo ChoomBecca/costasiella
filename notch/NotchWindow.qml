@@ -113,6 +113,50 @@ PanelWindow {
     WlrLayershell.keyboardFocus: launching || open ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
 
     mask: Region { item: zone }
+    BackgroundEffect.blurRegion: StateService.milk ? blur : null
+
+    onBodyWChanged: blur.changed()
+    onBodyHChanged: blur.changed()
+    onBodyRChanged: blur.changed()
+
+    readonly property Region blur: Region {
+        x: body.x0
+        width: body.x1 - body.x0
+        height: body.h
+        bottomLeftRadius: body.r
+        bottomRightRadius: body.r
+
+        FlareRegion {
+            edge: body.x0
+            size: body.flare
+        }
+
+        FlareRegion {
+            edge: body.x1
+            size: body.flare
+            right: true
+        }
+    }
+
+    component FlareRegion: Region {
+        id: flare
+
+        required property real edge
+        required property real size
+        property bool right: false
+
+        x: right ? edge : edge - size
+        width: size
+        height: size
+
+        Region {
+            shape: RegionShape.Ellipse
+            intersection: Intersection.Subtract
+            x: flare.right ? flare.edge : flare.edge - 2 * flare.size
+            width: 2 * flare.size
+            height: 2 * flare.size
+        }
+    }
 
     Item {
         id: keys
@@ -145,11 +189,15 @@ PanelWindow {
 
     Item {
         anchors.fill: parent
-        layer.enabled: true
+        layer.enabled: !StateService.milk
         layer.effect: Shadow {}
 
         NotchShape {
+            id: body
             anchors.fill: parent
+            color: StateService.milk ? Theme.colors.glass : Theme.colors.surface
+            rim: StateService.milk ? Theme.stroke.rim : 0
+            rimColor: Theme.colors.rim
             bodyW: root.bodyW
             bodyH: root.bodyH
             bodyR: root.bodyR

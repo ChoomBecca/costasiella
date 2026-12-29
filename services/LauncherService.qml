@@ -47,6 +47,13 @@ Singleton {
                 .slice(0, root.maxRows)
                 .map(p => ({ label: p.slice(p.lastIndexOf("/") + 1), detail: p.slice(0, p.lastIndexOf("/")).replace(FileService.home, "~"), path: p })),
             run: item => OpenService.open(item.path, true)
+        },
+        style: {
+            empty: q => "No style “" + q + "”",
+            items: q => ["black", "milk"]
+                .filter(s => s.startsWith(q.toLowerCase()))
+                .map(s => ({ label: s, detail: StateService.style === s ? "Active" : "", value: s })),
+            run: item => StateService.style = item.value
         }
     })
     readonly property var names: Object.keys(commands)
@@ -61,7 +68,7 @@ Singleton {
     readonly property int count: !commanding ? results.length : active ? items.length : matches.length
     property string opened: ""
     property string typed: ""
-    readonly property string emptyText: spec ? spec.empty(argument) : commanding ? "No command “" + command + "”" : "No apps match “" + query + "”"
+    readonly property string emptyText: spec ? spec.empty?.(argument) ?? "" : commanding ? "No command “" + command + "”" : "No apps match “" + query + "”"
 
     readonly property var apps: DesktopEntries.applications.values.filter(a => !a.noDisplay && a.name)
     readonly property var results: {

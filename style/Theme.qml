@@ -18,6 +18,8 @@ Singleton {
         readonly property color handle: Qt.alpha(text, 0.4)
         readonly property color selected: Qt.alpha(text, 0.12)
         readonly property color dangerFill: Qt.alpha(danger, 0.16)
+        readonly property color glass: Qt.alpha(Qt.tint(surface, Qt.alpha(text, 0.08)), 0.6)
+        readonly property color rim: Qt.alpha(Qt.tint(surface, Qt.alpha(text, 0.14)), 0.9)
     }
 
     component Alpha: QtObject {
@@ -57,6 +59,7 @@ Singleton {
 
     component Stroke: QtObject {
         property int width: 1
+        property int rim: 3
         property int scrollbar: 4
     }
 

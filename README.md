@@ -66,6 +66,8 @@ Tab or Enter completes a command.
 | `>win <text>` | Lists open windows, Enter focuses one |
 | `>kill <text>` | Lists your processes by memory, hold Enter or click to end one |
 | `>files <text>` | Searches files in your home folder, Enter opens one and focuses it |
+| `>style black` / `>style milk` | Solid black or frosted glass for the notch and panels |
 
 Wallpapers are read from `~/Bilder/Wallpapers`, the search engine is Ecosia.
 Both can be changed in `services/WallpaperService.qml` and `services/LauncherService.qml`.
+`>style milk` needs niri 26.04 or newer and Quickshell 0.3 or newer for the blur.

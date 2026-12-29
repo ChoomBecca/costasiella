@@ -4,6 +4,7 @@ import Quickshell.Wayland
 import qs.components
 import qs.panels.left
 import qs.panels.right
+import qs.services
 import qs.style
 
 PanelWindow {
@@ -52,6 +53,14 @@ PanelWindow {
     WlrLayershell.namespace: "costasiella-panel-" + side
     WlrLayershell.keyboardFocus: open ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
 
+    BackgroundEffect.blurRegion: StateService.milk ? blur : null
+
+    readonly property Region blur: Region {
+        x: root.maskX
+        width: root.maskW
+        height: root.height
+    }
+
     mask: Region {
         x: root.maskX
         width: root.maskW
@@ -79,6 +88,7 @@ PanelWindow {
     }
 
     EdgeShadow {
+        visible: !StateService.milk
         x: root.isLeft ? root.panelX + root.panelW : root.panelX - width
         height: root.height
         mirrored: !root.isLeft
@@ -88,7 +98,15 @@ PanelWindow {
         x: root.panelX
         width: root.panelW
         height: root.height
-        color: Theme.colors.surface
+        color: StateService.milk ? Theme.colors.glass : Theme.colors.surface
+    }
+
+    Rectangle {
+        visible: StateService.milk
+        x: (root.isLeft ? root.panelX + root.panelW : root.panelX) - width / 2
+        width: Theme.stroke.rim
+        height: root.height
+        color: Theme.colors.rim
     }
 
     Loader {
